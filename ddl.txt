@@ -1,0 +1,65 @@
+===========================================
+PREFACE
+===========================================
+This program is aims to create tables and insert the dataset into a PostgreSQL database.
+
+
+===========================================
+URL DATASET
+===========================================
+Dataset URL: https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis/data
+
+===========================================
+Data Definition Language Syntax
+===========================================
+Defines the structure of the `table_m3`, specifying columns, data types, and constraints using `CREATE TABLE`.
+
+CREATE TABLE table_m3 (
+   	ID INT PRIMARY KEY,
+    Year_Birth INT,
+    Education VARCHAR(100),
+    Marital_Status VARCHAR(100),
+    Income FLOAT(10),
+    Kidhome INT,
+    Teenhome INT,
+    Dt_Customer VARCHAR(100),
+    Recency INT,
+    MntWines INT,
+    MntFruits INT,
+    MntMeatProducts INT,
+    MntFishProducts INT,
+    MntSweetProducts INT,
+    MntGoldProds INT,
+    NumDealsPurchases INT,
+    NumWebPurchases INT,
+    NumCatalogPurchases INT,
+    NumStorePurchases INT,
+    NumWebVisitsMonth INT,
+    AcceptedCmp3 INT,
+    AcceptedCmp4 INT,
+    AcceptedCmp5 INT,
+    AcceptedCmp1 INT,
+    AcceptedCmp2 INT,
+    Complain INT,
+    Z_CostContact INT,
+    Z_Revenue INT,
+    Response INT
+);
+
+===========================================
+Data Manipulation Language Syntax
+===========================================
+Inserts data from a CSV file into the `table_m3` using `COPY`.
+
+COPY table_m3(ID,Year_Birth,Education,Marital_Status,Income,Kidhome,Teenhome,Dt_Customer,Recency,
+			MntWines,MntFruits,MntMeatProducts,MntFishProducts,MntSweetProducts,MntGoldProds,
+			NumDealsPurchases,NumWebPurchases,NumCatalogPurchases,NumStorePurchases,NumWebVisitsMonth,
+			AcceptedCmp3,AcceptedCmp4,AcceptedCmp5,AcceptedCmp1,AcceptedCmp2,Complain,Z_CostContact,
+			Z_Revenue,Response)
+            
+FROM '/tmp/P2M3_andro_data_raw.csv'
+WITH (
+    FORMAT csv,
+    HEADER true,
+    DELIMITER ','
+);
